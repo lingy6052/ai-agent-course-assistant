@@ -5,7 +5,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "demo.db"
+DB_PATH = Path(__file__).resolve().parents[2] / "demo.db"
 
 
 def get_paid_sales(month: str) -> str:

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import logging
-from database import get_paid_sales
-from embeddings import search_vectors
+from course_agent.knowledge.database import get_paid_sales
+from course_agent.knowledge.embeddings import search_vectors
 
 LOGGER = logging.getLogger("agent")
 

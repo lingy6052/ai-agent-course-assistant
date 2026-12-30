@@ -5,11 +5,11 @@ from pathlib import Path
 import os
 import sqlite3
 
-from database import DB_PATH
+from course_agent.knowledge.database import DB_PATH
 
 MODEL = "BAAI/bge-small-zh-v1.5"
 QUERY_PREFIX = "为这个句子生成表示以用于检索相关文章："
-CACHE_DIR = Path(__file__).parent / "work" / "embedding_lab" / ".cache" / "hub"
+CACHE_DIR = Path(__file__).resolve().parents[2] / "work" / "embedding_lab" / ".cache" / "hub"
 
 
 @lru_cache(maxsize=1)
