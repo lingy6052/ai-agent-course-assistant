@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import benchmark
+from scripts import benchmark
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -24,7 +24,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertGreater(scores[0], scores[1])
 
     def test_live_resume_and_metrics_without_network(self):
-        from telemetry import model_request, model_usage, set_status, tool_result
+        from course_agent.core.telemetry import model_request, model_usage, set_status, tool_result
 
         def fake_agent(question, client, **options):
             model_request()
@@ -47,8 +47,8 @@ class BenchmarkTests(unittest.TestCase):
             with patch.multiple(benchmark, WORK=root, CARDS=cards, PARAPHRASES=paraphrases,
                                 CASES=cases, LIVE=root / "live_results.jsonl"), \
                  patch.object(benchmark, "ensure_prepared"), patch.object(benchmark, "configure_cpu"), \
-                 patch.object(benchmark.embeddings, "load_model"), patch("main.load_dotenv"), \
-                 patch("llm_client.LLMClient"), patch("agent.run_agent", side_effect=fake_agent) as agent, \
+                 patch.object(benchmark.embeddings, "load_model"), patch("course_agent.core.config.load_dotenv"), \
+                 patch("course_agent.core.llm_client.LLMClient"), patch("course_agent.core.agent.run_agent", side_effect=fake_agent) as agent, \
                  patch.dict(os.environ, {"LLM_API_KEY": "test", "LLM_MODEL": "test"}), \
                  contextlib.redirect_stdout(io.StringIO()):
                 self.assertTrue(benchmark.live_run(1, 1))
