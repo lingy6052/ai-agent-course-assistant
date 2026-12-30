@@ -13,7 +13,7 @@
 在项目根目录的 PowerShell 运行
 
 ```powershell
-.\work\embedding_lab\.venv\Scripts\python.exe benchmark.py retrieval
+python -m scripts.benchmark retrieval
 ```
 
 脚本会在需要时重建索引，使用本项目的 BGE 模型和余弦相似度，并与字符二元组 BM25 基线比较。离线运行不调用模型 API。向量检索采用批量编码以减少等待，抽样与项目的逐题检索结果核对。
@@ -33,8 +33,8 @@ Top 1 表示正确来源排在第一位。Recall@3 在每题只有一个正确�
 以下命令会调用你在 `.env` 中配置的模型服务，可能产生费用。一次问答可能包含多次模型请求。建议先试跑少量题目，检查输出和费用，再继续运行全部题目。
 
 ```powershell
-.\work\embedding_lab\.venv\Scripts\python.exe benchmark.py live --limit 12 --workers 2
-.\work\embedding_lab\.venv\Scripts\python.exe benchmark.py live --workers 2
+python -m scripts.benchmark live --limit 12 --workers 2
+python -m scripts.benchmark live --workers 2
 ```
 
 第二条命令会跳过已完成的题目，继续处理剩余题目。也可以再次运行同一条命令续跑。遇到不可重试的模型错误或连续失败时会停止安排新题，已写入的结果会保留。 `--workers` 可设为 1 至 4，较高并发可能触发限流。
@@ -42,7 +42,7 @@ Top 1 表示正确来源排在第一位。Recall@3 在每题只有一个正确�
 结果逐条写入 `live_results.jsonl`，汇总写入 `live_summary.json`。也可单独汇总
 
 ```powershell
-.\work\embedding_lab\.venv\Scripts\python.exe benchmark.py summary
+python -m scripts.benchmark summary
 ```
 
 汇总包含完成题数、关键词匹配率、来源提及率、工具成功率、模型请求次数、已返回的 Token 用量、平均耗时和 P95 耗时。关键词和来源提及均为自动代理指标，需抽样人工复核。重试产生的请求也会计入用量统计。用量缺失时不能把零当作实际消耗。
@@ -50,7 +50,7 @@ Top 1 表示正确来源排在第一位。Recall@3 在每题只有一个正确�
 运行下面的命令可以根据已保存的回答生成中文复核报告和待检查表格。该命令不调用模型。
 
 ~~~powershell
-.\work\embedding_lab\.venv\Scripts\python.exe benchmark.py audit
+python -m scripts.benchmark audit
 ~~~
 
 查看 `live_report.md` 和 `live_review_queue.csv`。表格包含未完成、关键词未匹配、未提及标注来源或未调用工具的题目。其余题目也建议抽样人工检查。
@@ -62,7 +62,7 @@ Top 1 表示正确来源排在第一位。Recall@3 在每题只有一个正确�
 ## 测试
 
 ```powershell
-.\work\embedding_lab\.venv\Scripts\python.exe -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 测试覆盖题库数量、关键词匹配、BM25 以及模拟模型响应下的续跑和指标记录。模拟测试不会调用外部模型服务。
