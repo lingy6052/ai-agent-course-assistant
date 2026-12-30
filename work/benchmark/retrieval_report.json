@@ -1,0 +1,70 @@
+{
+  "method": "Synthetic paired fact cards; six authored, correlated question variants per fact. Extractive answers are retrieved text, not LLM responses.",
+  "cards_sha256": "b078cd1375776a719ed488a7c3ae87f7206a8724931810216f351fdad4ed3637",
+  "summary": {
+    "questions": 540,
+    "facts": 90,
+    "vector_top1": 0.6815,
+    "vector_recall3": 0.8537,
+    "bm25_top1": 0.6944,
+    "bm25_recall3": 0.8333,
+    "extractive_keyword_match": 0.6981
+  },
+  "by_topic": {
+    "Agent": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.7,
+      "vector_recall3": 0.8444,
+      "bm25_top1": 0.6222,
+      "bm25_recall3": 0.8222,
+      "extractive_keyword_match": 0.7444
+    },
+    "Engineering": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.7889,
+      "vector_recall3": 0.9333,
+      "bm25_top1": 0.7444,
+      "bm25_recall3": 0.8667,
+      "extractive_keyword_match": 0.7889
+    },
+    "LLM": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.5222,
+      "vector_recall3": 0.7778,
+      "bm25_top1": 0.6333,
+      "bm25_recall3": 0.7667,
+      "extractive_keyword_match": 0.5333
+    },
+    "Python": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.7,
+      "vector_recall3": 0.7889,
+      "bm25_top1": 0.7444,
+      "bm25_recall3": 0.8778,
+      "extractive_keyword_match": 0.7
+    },
+    "RAG": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.6667,
+      "vector_recall3": 0.9,
+      "bm25_top1": 0.7778,
+      "bm25_recall3": 0.8667,
+      "extractive_keyword_match": 0.6778
+    },
+    "SQL": {
+      "questions": 90,
+      "facts": 15,
+      "vector_top1": 0.7111,
+      "vector_recall3": 0.8778,
+      "bm25_top1": 0.6444,
+      "bm25_recall3": 0.8,
+      "extractive_keyword_match": 0.7444
+    }
+  },
+  "live_model_answers": 0
+}

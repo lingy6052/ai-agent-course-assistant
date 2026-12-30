@@ -1,0 +1,15 @@
+{
+  "cards_sha256": "b078cd1375776a719ed488a7c3ae87f7206a8724931810216f351fdad4ed3637",
+  "facts": 90,
+  "questions": 540,
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "topics": {
+    "SQL": 15,
+    "Python": 15,
+    "LLM": 15,
+    "RAG": 15,
+    "Agent": 15,
+    "Engineering": 15
+  }
+}

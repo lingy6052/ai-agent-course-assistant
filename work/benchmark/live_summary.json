@@ -1,0 +1,22 @@
+{
+  "method": "Actual Agent runs; keyword/source checks are proxies, not human correctness judgments.",
+  "cards_sha256": "b078cd1375776a719ed488a7c3ae87f7206a8724931810216f351fdad4ed3637",
+  "question_attempts": 542,
+  "unique_questions_attempted": 540,
+  "completed_questions": 540,
+  "completed_fact_cards": 90,
+  "failed_or_incomplete_questions": 0,
+  "keyword_match_rate": 0.9796,
+  "source_mention_rate": 0.963,
+  "tool_calls": 1405,
+  "tool_success_rate": 1.0,
+  "model_requests": 1300,
+  "responses_with_usage": 1298,
+  "input_tokens": 1081178,
+  "output_tokens": 233047,
+  "cache_hit_tokens": 671862,
+  "estimated_cost_cny": null,
+  "mean_seconds": 4.833,
+  "p95_seconds": 8.088,
+  "note": "Answer rates use the latest completed attempt per question. Usage, tool and timing metrics include every recorded attempt, including retries. Unreported usage can make actual billing higher."
+}

@@ -1,0 +1,10 @@
+{
+  "attempts": 542,
+  "unique_questions": 540,
+  "completed": 540,
+  "incomplete": 0,
+  "keyword_matches": 529,
+  "source_mentions": 520,
+  "completed_without_tools": 15,
+  "review_questions": 25
+}
