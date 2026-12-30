@@ -7,33 +7,11 @@ import os
 import sys
 from pathlib import Path
 
-from agent import run_agent
-from llm_client import LLMClient
-from telemetry import measure
+from course_agent.core.agent import run_agent
+from course_agent.core.llm_client import LLMClient
+from course_agent.core.telemetry import measure
 
-ROOT = Path(__file__).parent
-
-
-def load_dotenv(path: Path = ROOT / ".env") -> None:
-    """Load simple KEY=VALUE lines without an external dependency."""
-    if not path.exists():
-        return
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
-
-
-def configure_logging() -> None:
-    log_dir = ROOT / "logs"
-    log_dir.mkdir(exist_ok=True)
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(name)s %(message)s",
-        handlers=[logging.FileHandler(log_dir / "agent.log", encoding="utf-8"), logging.StreamHandler(sys.stderr)],
-    )
+from course_agent.core.config import configure_logging, load_dotenv
 
 
 def run_measured(question: str, client: LLMClient, **options) -> str:
