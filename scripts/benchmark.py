@@ -16,10 +16,9 @@ import sqlite3
 import statistics
 import time
 
-import database
-import embeddings
-
-ROOT = Path(__file__).resolve().parent
+from course_agent.knowledge import database
+from course_agent.knowledge import embeddings
+ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work" / "benchmark"
 CARDS = WORK / "cards.txt"
 PARAPHRASES = WORK / "paraphrases.txt"
@@ -299,10 +298,10 @@ def retrieval():
 
 def live_run(limit, workers):
     """Run the actual Agent. This command makes paid external API requests."""
-    from agent import run_agent
-    from llm_client import LLMClient, LLMError
-    from main import load_dotenv
-    from telemetry import measure
+    from course_agent.core.agent import run_agent
+    from course_agent.core.llm_client import LLMClient, LLMError
+    from course_agent.core.config import load_dotenv
+    from course_agent.core.telemetry import measure
 
     ensure_prepared()
     configure_cpu()
@@ -332,7 +331,7 @@ def live_run(limit, workers):
 
     # Warm up once before concurrent requests and serialize local model inference.
     import threading
-    import tools as agent_tools
+    from course_agent.knowledge import tools as agent_tools
     embeddings.load_model()
     search_lock = threading.Lock()
     original_search = agent_tools.search_vectors

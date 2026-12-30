@@ -5,13 +5,13 @@ import os
 import time
 from pathlib import Path
 
-from agent import run_agent
-from embeddings import search_vectors
-from llm_client import LLMClient
-from main import load_dotenv
-from telemetry import measure
+from course_agent.core.agent import run_agent
+from course_agent.knowledge.embeddings import search_vectors
+from course_agent.core.llm_client import LLMClient
+from course_agent.core.config import load_dotenv
+from course_agent.core.telemetry import measure
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():

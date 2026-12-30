@@ -1,6 +1,6 @@
 """Build the local vector index for imported document passages."""
 
-from embeddings import build_index
+from course_agent.knowledge.embeddings import build_index
 
 
 if __name__ == "__main__":

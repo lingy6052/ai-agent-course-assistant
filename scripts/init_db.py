@@ -2,7 +2,7 @@
 
 import sqlite3
 
-from database import DB_PATH
+from course_agent.knowledge.database import DB_PATH
 
 
 def main() -> None:

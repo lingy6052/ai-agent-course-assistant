@@ -4,9 +4,9 @@ import re
 import sqlite3
 from pathlib import Path
 
-from database import DB_PATH
+from course_agent.knowledge.database import DB_PATH
 
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
 def main() -> None:
