@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from agent import run_agent
-from llm_client import LLMError
+from course_agent.core.agent import run_agent
+from course_agent.core.llm_client import LLMError
 
 
 class ScriptedModel:
@@ -45,7 +45,7 @@ def main():
     print("通过：执行 SQLite 工具并把结果交回模型")
 
     retry = ScriptedModel([LLMError("临时失败", retryable=True), answer])
-    with patch("agent.time.sleep"):
+    with patch("course_agent.core.agent.time.sleep"):
         assert run_agent("你好", retry, retries=1) == "完成"
     assert len(retry.requests) == 2
     print("通过：临时错误重试")
