@@ -1,0 +1,10 @@
+[
+  {"question":"选择运算筛选行还是列？","source":"database_notes.md","passage":"选择运算用于筛选","answers":[["行"]]},
+  {"question":"投影运算有什么作用？","source":"database_notes.md","passage":"投影运算用于选择","answers":[["列","字段"]]},
+  {"question":"数据库范式可以减少什么？","source":"database_notes.md","passage":"数据库范式用于减少","answers":[["冗余"],["更新异常"]]},
+  {"question":"根据课程笔记，期末考试重点是什么？","source":"database_notes.md","passage":"本次考试重点包括","answers":[["关系代数"],["数据库范式","范式"]]},
+  {"question":"ReAct 的英文全称是什么？","source":"react_intro.md","passage":"ReAct 是 Reasoning and Acting","answers":[["Reasoning"],["Acting"]]},
+  {"question":"ReAct 如何利用观察结果？","source":"react_intro.md","passage":"更新后续计划","answers":[["计划","决策","回答"]]},
+  {"question":"工具型 Agent 的典型循环是什么？","source":"react_intro.md","passage":"典型循环是","answers":[["工具"],["结果","观察"]]},
+  {"question":"Agent 的实际系统需要哪些控制措施？","source":"react_intro.md","passage":"实际系统还需要","answers":[["参数校验"],["超时"],["停止条件"]]}
+]
