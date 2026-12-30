@@ -7,7 +7,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-from telemetry import model_request, model_usage
+from course_agent.core.telemetry import model_request, model_usage
 
 
 class LLMError(RuntimeError):

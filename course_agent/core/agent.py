@@ -9,9 +9,9 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from llm_client import LLMClient, LLMError
-from tools import TOOL_SPECS, run_tool
-from telemetry import set_status, tool_result
+from course_agent.core.llm_client import LLMClient, LLMError
+from course_agent.knowledge.tools import TOOL_SPECS, run_tool
+from course_agent.core.telemetry import set_status, tool_result
 
 LOGGER = logging.getLogger("agent")
 SYSTEM_PROMPT = """

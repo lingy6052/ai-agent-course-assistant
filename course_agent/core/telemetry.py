@@ -6,7 +6,7 @@ import logging
 import os
 import time
 
-LOGGER = logging.getLogger("agent.metrics")
+LOGGER = logging.getLogger("course_agent.core.agent.metrics")
 
 
 @dataclass
