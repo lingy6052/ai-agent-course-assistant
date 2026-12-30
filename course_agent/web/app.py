@@ -5,10 +5,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from agent import run_agent
-from llm_client import LLMClient, LLMError
-from main import configure_logging, load_dotenv
-from telemetry import measure
+from course_agent.core.agent import run_agent
+from course_agent.core.llm_client import LLMClient, LLMError
+from course_agent.core.config import configure_logging, load_dotenv
+from course_agent.core.telemetry import measure
 
 load_dotenv()
 configure_logging()
